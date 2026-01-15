@@ -60,19 +60,20 @@ export async function sendFriendRequest(req, res) {
       return res.status(400).json({ message: "You are already friends with this user" });
     }
 
-    // check if a req already exists
-    const existingRequest = await FriendRequest.findOne({
-      $or: [
-        { sender: myId, recipient: recipientId },
-        { sender: recipientId, recipient: myId },
-      ],
-    });
+   // check if a pending request already exists
+const existingPending = await FriendRequest.findOne({
+  $or: [
+    { sender: myId, recipient: recipientId, status: "pending" },
+    { sender: recipientId, recipient: myId, status: "pending" },
+  ],
+});
 
-    if (existingRequest) {
-      return res
-        .status(400)
-        .json({ message: "A friend request already exists between you and this user" });
-    }
+if (existingPending) {
+  return res
+    .status(400)
+    .json({ message: "A friend request is already pending with this user" });
+}
+
 
     const friendRequest = await FriendRequest.create({
       sender: myId,

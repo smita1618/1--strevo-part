@@ -63,3 +63,7 @@ export async function getStreamToken() {
   const response = await axiosInstance.get("/chat/token");
   return response.data;
 }
+export async function unfriendFriend(userId) {
+  const response = await axiosInstance.delete(`/users/friend/${userId}`);  // Backend: DELETE /users/friend/:id
+  return response.data;
+}
